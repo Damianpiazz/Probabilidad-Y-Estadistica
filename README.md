@@ -19,8 +19,7 @@ Repositorio de notebooks de Jupyter con la resolución computacional de ejercici
 | `05-estadistica.ipynb` | Diferencia de dos poblaciones | Intervalo y prueba para la diferencia de medias, intervalo y prueba para la diferencia de proporciones, dualidad |
 | `06-estadistica.ipynb` | Varianzas con chi-cuadrado y F | Intervalo y prueba para la varianza de una normal, distribución F de Fisher-Snedecor, intervalo y prueba para la razón de varianzas |
 | `07-estadistica.ipynb` | Medias con t de Student | Intervalo y prueba para una media con varianza desconocida, varianza combinada y t combinada para dos poblaciones, pre-test F de igualdad de varianzas, verificación por simulación |
-| `08-estadistica.ipynb` | Varianzas con chi-cuadrado y F | Intervalo y prueba para la varianza de una normal, distribución F de Fisher-Snedecor, con lectura de figuras y sección de verificación por simulación Monte Carlo |
-| `09-estadistica.ipynb` | Medias con t de Student | Intervalo y prueba para una media con varianza desconocida, varianza combinada y t combinada para dos poblaciones, con lectura de figuras por sección |
+
 
 ## Requisitos previos
 
@@ -108,8 +107,6 @@ python -m jupyter kernelspec list
 ├── 05-estadistica.ipynb      # Diferencia de dos medias y dos proporciones
 ├── 06-estadistica.ipynb      # Varianzas con chi-cuadrado y F
 ├── 07-estadistica.ipynb      # Medias con t de Student
-├── 08-estadistica.ipynb      # Varianzas con chi-cuadrado y F, con lectura de figuras
-├── 09-estadistica.ipynb      # Medias con t de Student, con lectura de figuras
 ├── requirements.txt          # Dependencias fijadas por versión
 ├── .gitignore                # Exclusiones de versionamiento
 └── README.md                 # Este documento
