@@ -1,123 +1,110 @@
-# Probabilidad y Estadística
+# 🎲 Probabilidad y Estadística
 
-Repositorio de notebooks de Jupyter con la resolución computacional de ejercicios de probabilidad y estadística. Cada notebook combina el desarrollo matemático de los modelos, la verificación numérica con Python (`numpy`, `scipy`, `matplotlib`), la visualización de distribuciones, intervalos de confianza y regiones de rechazo, y la validación mediante simulación Monte Carlo con semilla fija.
+**De los axiomas de Kolmogórov a la recta de mínimos cuadrados: la cursada completa, resuelta y verificada.**
 
-## Notebooks
+Notebooks de Jupyter con el desarrollo matemático, la verificación numérica y la resolución comentada de los ejercicios de las tres áreas de la materia — cada fórmula contrastada contra `scipy.stats` y cada resultado reproducible por Monte Carlo con semilla fija.
 
-| Archivo | Tema central | Contenidos principales |
-|---|---|---|
-| `01-probabilidad.ipynb` | Probabilidad clásica | Espacios muestrales, clasificación del soporte, reglas de conteo, operaciones con eventos, conteo con y sin reposición |
-| `01-estadistica.ipynb` | Muestreo y teorema del límite central | Distribución muestral de la media y de proporciones, factor de corrección por población finita, factor de corrección por continuidad, aproximación normal |
-| `01-regresion.ipynb` | Regresión lineal simple | Mínimos cuadrados, error estándar de la estimación, inferencia sobre coeficientes, tabla ANOVA y prueba F, coeficiente de determinación, intervalos de confianza y de predicción |
-| `02-probabilidad.ipynb` | Dependencia y teorema de Bayes | Probabilidad condicional, independencia estadística, probabilidad total, teorema de Bayes, diagramas de árbol, clasificación cruzada |
-| `02-estadistica.ipynb` | Estimación puntual | Sesgo, varianza del estimador, error cuadrático medio, eficiencia relativa, consistencia, máxima verosimilitud en Poisson, binomial y normal |
-| `03-probabilidad.ipynb` | Variables aleatorias | Función de probabilidad, densidad y función de acumulación, esperanza y varianza, teorema de Chebyshev |
-| `03-estadistica.ipynb` | Estimación por intervalos | Estadístico pivote, intervalos para la media con varianza conocida y para una proporción, transformación lineal, corrección por población finita, tamaño de muestra |
-| `04-probabilidad.ipynb` | Distribuciones discretas | Distribuciones binomial, hipergeométrica y de Poisson, condiciones de uso, relaciones de aproximación, aceptación de lotes |
-| `04-estadistica.ipynb` | Prueba de hipótesis | Prueba para la media y para una proporción, región de rechazo, errores tipo I y tipo II, potencia, valor p, dualidad con el intervalo |
-| `05-probabilidad.ipynb` | Distribuciones continuas | Distribución uniforme, distribución normal, estandarización, normal inversa, aproximaciones a la normal |
-| `05-estadistica.ipynb` | Diferencia de dos poblaciones | Intervalo y prueba para la diferencia de medias, intervalo y prueba para la diferencia de proporciones, dualidad |
-| `06-estadistica.ipynb` | Varianzas con chi-cuadrado y F | Intervalo y prueba para la varianza de una normal, distribución F de Fisher-Snedecor, intervalo y prueba para la razón de varianzas |
-| `07-estadistica.ipynb` | Medias con t de Student | Intervalo y prueba para una media con varianza desconocida, varianza combinada y t combinada para dos poblaciones, pre-test F de igualdad de varianzas, verificación por simulación |
+![Python](https://img.shields.io/badge/Python_3.13-3776AB?logo=python&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-4D77CF?logo=numpy&logoColor=white)
+![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?logo=scipy&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?logo=python&logoColor=white)
+![Jupyter](https://img.shields.io/badge/JupyterLab-F37626?logo=jupyter&logoColor=white)
 
+---
 
-## Requisitos previos
+## 📖 Resumen de la teoría
 
-Python 3.11 o superior, con el ejecutable `python` disponible en el `PATH`. Las versiones fijadas de `numpy` y `scipy` requieren Python 3.11 como mínimo. El entorno verificado del repositorio utiliza Python 3.13.17.
+Toda la cursada sigue un mismo hilo: **modelar un fenómeno con probabilidad, estimar sus parámetros con datos, decidir sobre ellos con pruebas de hipótesis, y predecir con regresión.**
 
-Los comandos siguientes corresponden a PowerShell en Windows. En entornos POSIX, los ejecutables no llevan el sufijo `.ps1` y las rutas usan `/` como separador.
+1. **Probabilidad clásica y conteo (01-probabilidad)** — todo arranca contando: espacios muestrales, variaciones y combinaciones, y el modelo de Laplace donde probabilidad es razón entre cardinales.
+2. **Dependencia y Bayes (02-probabilidad)** — cuando los eventos se informan entre sí: probabilidad condicional, independencia (que NO es exclusión mutua), probabilidad total y el teorema de Bayes sobre particiones.
+3. **Variables aleatorias (03-probabilidad)** — la función que asigna números a los resultados: función de probabilidad o densidad, acumulada, esperanza y varianza, y la cota universal de Chebyshev.
+4. **Distribuciones (04 y 05-probabilidad)** — el repertorio completo: discretas (binomial, hipergeométrica, Poisson) y continuas (uniforme, normal), con sus condiciones de uso y cuándo una aproxima a otra (y cuándo deja de ser válido).
+5. **Muestreo e inferencia puntual (01 y 02-estadistica)** — del dato a la estadística: distribuciones muestrales, teorema del límite central, y los criterios que hacen bueno a un estimador (sesgo, MSE, eficiencia, consistencia, máxima verosimilitud).
+6. **Estimación por intervalos (03-estadistica)** — el estadístico pivote y los intervalos de confianza para medias y proporciones, con corrección por población finita y cálculo del tamaño de muestra.
+7. **Pruebas de hipótesis (04 al 07-estadistica)** — decidir bajo incertidumbre: errores tipo I y II, potencia, valor p y la **dualidad intervalo–prueba**, evolucionando de la normal (varianza conocida) a chi-cuadrado y F (varianzas) y a la t de Student (varianza desconocida), hasta comparar dos poblaciones.
+8. **Regresión lineal (01-regresion)** — predecir con datos bivariados: mínimos cuadrados, inferencia sobre la pendiente, tabla ANOVA con su prueba F (exactamente $F = t^2$), $R^2$, y los intervalos de confianza vs. predicción.
 
-## Configuración del entorno virtual
+La regla de oro del repositorio: **ninguna fórmula se da por buena sin verificación numérica** — cuantiles tabulados a seis decimales contra `scipy.stats`, identidades exactas confirmadas a nivel de coma flotante (la descomposición $SCT = SCR + SCE$, $F = t^2$) y cobertura/potencia nominal reproducida por Monte Carlo.
 
-Desde la raíz del repositorio:
+---
 
-```powershell
-# Crear el entorno virtual
+## ✨ ¿Qué hay acá?
+
+Tres tracks que se leen en orden. Cada notebook trae **marco teórico completo, ejercicios resueltos paso a paso con interpretación real de cada resultado, figuras y una sección de notas de validación**.
+
+### 🎲 Track Probabilidad
+
+| Notebook | Tema |
+|---|---|
+| `01-probabilidad.ipynb` | 🧮 Espacios muestrales, reglas de conteo y modelo clásico (Laplace) |
+| `02-probabilidad.ipynb` | 🔀 Dependencia estadística, probabilidad condicional y teorema de Bayes |
+| `03-probabilidad.ipynb` | 🎯 Variables aleatorias: densidad, momentos y teorema de Chebyshev |
+| `04-probabilidad.ipynb` | 🎰 Distribuciones discretas: binomial, hipergeométrica y Poisson (+ aproximaciones) |
+| `05-probabilidad.ipynb` | 📈 Distribuciones continuas: uniforme y normal (directa e inversa) |
+
+### 📊 Track Estadística
+
+| Notebook | Tema |
+|---|---|
+| `01-estadistica.ipynb` | 🏝️ Muestreo y teorema del límite central (corrección por finitud y por continuidad) |
+| `02-estadistica.ipynb` | ⚖️ Estimación puntual: sesgo, MSE, eficiencia, consistencia y máxima verosimilitud |
+| `03-estadistica.ipynb` | 📏 Estimación por intervalos: estadístico pivote, IC para media y proporción, tamaño de muestra |
+| `04-estadistica.ipynb` | 🚨 Prueba de hipótesis: región de rechazo, errores tipo I/II, potencia y valor p |
+| `05-estadistica.ipynb` | 🔭 Diferencia de dos poblaciones: dos medias y dos proporciones (con proporción agrupada) |
+| `06-estadistica.ipynb` | 📦 Varianzas con chi-cuadrado y F de Fisher-Snedecor (razón de varianzas) |
+| `07-estadistica.ipynb` | 🎓 Medias con t de Student: una muestra, t combinada (pooled) y pre-test F |
+
+### 📉 Track Regresión
+
+| Notebook | Tema |
+|---|---|
+| `01-regresion.ipynb` | 📐 Regresión lineal simple: mínimos cuadrados, ANOVA/F, $R^2$, IC e intervalos de predicción |
+
+---
+
+## 🔬 Cómo está construido cada notebook
+
+1. **Marco teórico** — la definición, las fórmulas y los supuestos de cada modelo, con tabla de cuantiles de referencia contrastados contra `scipy.stats`.
+2. **Ejercicios resueltos** — desarrollo matemático paso a paso, con la interpretación práctica de cada resultado ("¿qué significa realmente?").
+3. **Verificación numérica** — normalización de distribuciones, suma de residuos ≈ 0, identidades exactas ($t^2 = F$, $SCT = SCR + SCE$) y cuadratura numérica para las integrales.
+4. **Monte Carlo** — simulaciones con **semilla fija** que reproducen los valores teóricos: cobertura de los IC, tamaño real y potencia de las pruebas, convergencia a $1/\sqrt{M}$.
+5. **Figuras** — densidades, regiones de rechazo, nubes de residuos, Q-Q plots y bandas de predicción, todas generadas en las propias celdas.
+
+---
+
+## 🚀 Puesta en marcha
+
+Requisitos: **Python 3.11+** (el entorno verificado del repo usa 3.13).
+
+```bash
+# 1. Crear y activar el entorno virtual
 python -m venv .venv
+.venv\Scripts\Activate.ps1        # Windows (PowerShell)
+# source .venv/bin/activate       # Linux / macOS
 
-# Activar el entorno
-.\.venv\Scripts\Activate.ps1
-
-# Actualizar pip e instalar dependencias
+# 2. Instalar dependencias
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
-```
 
-Si la política de ejecución bloquea scripts de PowerShell, se habilita para la sesión actual antes de activar el entorno:
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-```
-
-Las dependencias fijadas en `requirements.txt` son:
-
-| Grupo | Paquetes |
-|---|---|
-| Cálculo numérico y gráficos | `numpy==2.4.4`, `scipy==1.17.1`, `matplotlib==3.10.9` |
-| Ejecución de notebooks | `ipykernel==7.3.0`, `jupyterlab==4.6.0`, `nbconvert==7.17.1` |
-
-## Ejecución de notebooks
-
-### Jupyter Lab
-
-```powershell
+# 3. Abrir JupyterLab y ejecutar cualquier notebook (Run All)
 python -m jupyter lab
 ```
 
-Se abre el explorador de archivos en el navegador. Seleccionar el kernel asociado al entorno `.venv` y ejecutar las celdas en orden.
-
-### Ejecución por lotes con nbconvert
-
 Para reejecutar un notebook completo y actualizar sus salidas almacenadas:
 
-```powershell
+```bash
 python -m jupyter nbconvert --to notebook --execute --inplace 01-probabilidad.ipynb
 ```
 
-Para ejecutar todos los notebooks del repositorio:
+Cada notebook es autocontenido y su ejecución secuencial reproduce todas las cifras y figuras. Los resultados son **determinísticos entre ejecuciones**: las simulaciones usan generadores con semilla fija.
 
-```powershell
-Get-ChildItem -Filter *.ipynb | ForEach-Object {
-    python -m jupyter nbconvert --to notebook --execute --inplace $_.FullName
-}
-```
+---
 
-El tiempo máximo de ejecución por celda se configura con `--ExecutePreprocessor.timeout`, expresado en segundos.
+## 📌 Convenciones
 
-Para verificar que el kernel corresponde al entorno activo:
-
-```powershell
-python -m jupyter kernelspec list
-```
-
-## Estructura del repositorio
-
-```
-.
-├── 01-probabilidad.ipynb     # Probabilidad clásica y reglas de conteo
-├── 01-estadistica.ipynb      # Muestreo y teorema del límite central
-├── 01-regresion.ipynb        # Regresión lineal simple
-├── 02-probabilidad.ipynb     # Probabilidad condicional y teorema de Bayes
-├── 02-estadistica.ipynb      # Estimación puntual
-├── 03-probabilidad.ipynb     # Variables aleatorias y momentos
-├── 03-estadistica.ipynb      # Estimación por intervalos
-├── 04-probabilidad.ipynb     # Distribuciones discretas
-├── 04-estadistica.ipynb      # Prueba de hipótesis para media y proporción
-├── 05-probabilidad.ipynb     # Distribuciones continuas
-├── 05-estadistica.ipynb      # Diferencia de dos medias y dos proporciones
-├── 06-estadistica.ipynb      # Varianzas con chi-cuadrado y F
-├── 07-estadistica.ipynb      # Medias con t de Student
-├── requirements.txt          # Dependencias fijadas por versión
-├── .gitignore                # Exclusiones de versionamiento
-└── README.md                 # Este documento
-```
-
-## Notas de reproducibilidad
-
-Las versiones de todas las dependencias están fijadas en `requirements.txt`. La instalación del manifiesto reproduce el entorno verificado; una actualización de paquetes puede alterar los últimos decimales de las salidas sin invalidar los desarrollos.
-
-Los cálculos numéricos se realizan en precisión doble IEEE 754. Los cuantiles de las distribuciones de referencia se contrastan contra `scipy.stats` y se tabulan a seis decimales, de modo que los valores citados en el marco teórico coinciden con los impresos por cada notebook.
-
-Las simulaciones Monte Carlo emplean generadores con semilla fija, por lo que los valores de cobertura, potencia y tamaño de prueba son determinísticos entre ejecuciones.
-
-Las tablas y figuras se generan íntegramente en celdas de código. La ejecución secuencial del notebook reproduce todas las salidas.
+- **Verificación numérica**: ninguna fórmula se da por buena sin contrastarla contra `scipy.stats`; los cuantiles se tabulan a 6 decimales y las decisiones se toman con el valor completo.
+- **Reproducibilidad**: dependencias fijadas por versión en `requirements.txt` (`numpy==2.4.4`, `scipy==1.17.1`, `matplotlib==3.10.9`, `jupyterlab==4.6.0`, `nbconvert==7.17.1`, `ipykernel==7.3.0`); Monte Carlo con semilla fija.
+- **Dualidad**: cada prueba de hipótesis se contrasta con su intervalo de confianza — dicen lo mismo y deben coincidir en la conclusión.
+- **Supuestos explícitos**: cada ejercicio declara los supuestos de su modelo (independencia, reposición, normalidad) y discute cuándo deja de cumplirlos.
+- **Referencias**: Ross, Meyer y Walpole-Myers para probabilidad; Montgomery, Draper-Smith y Kutner para regresión.
